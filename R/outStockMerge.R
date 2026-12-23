@@ -41,6 +41,28 @@ dms_sal_outStockEntry_input_delete<- function(dms_token) {
 
 
 
+
+#' rds_src_ods_t_sal_outStock_update_input清空dms临时表
+#'
+#' @param token
+
+#' @param dms_token
+#'
+#' @return 无返回值
+#' @export
+#'
+#' @examples
+#' dms_sal_outStockEntry_input_update_delete()
+dms_sal_outStockEntry_input_update_delete<- function(dms_token) {
+
+  sql=paste0("truncate table rds_src_ods_t_sal_outStock_update_input ")
+
+  res=tsda::sql_delete2(token = dms_token,sql_str =sql )
+  return(res)
+}
+
+
+
 #' 上传DMS表头表数据
 #'
 #' @param token
@@ -81,6 +103,28 @@ dms_sal_outStockEntry_upload<- function(dms_token) {
   res=tsda::sql_update2(token = dms_token,sql_str =sql )
   return(res)
 }
+
+
+#' 更新上传状态
+#'
+#' @param token
+
+#' @param dms_token
+#'
+#' @return 无返回值
+#' @export
+#'
+#' @examples
+#' dms_sal_outStock_update_upload()
+dms_sal_outStock_update_upload<- function(dms_token) {
+
+  sql=paste0("exec rds_proc_sal_outStock_StatusUpdate ")
+
+  res=tsda::sql_update2(token = dms_token,sql_str =sql )
+  return(res)
+}
+
+
 
 
 #' 查询dms 表头更新状态
